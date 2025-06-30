@@ -1,0 +1,122 @@
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+    --card-color: white;
+    --highlight: #4CAF50;
+    --link-color:var(--link-color)
+}
+
+/* 🌙 Dark Mode */
+body.dark {
+    --bg-color: #121212;
+    --text-color: #eeeeee;
+    --card-color: #1e1e1e;
+    --highlight: #81c784;
+    --link-color:var(--link-color)
+}
+
+/* 🌐 Login Page Background */
+body.login-page {
+    background-image: linear-gradient(135deg, #2980b9, #6dd5fa);
+}
+
+/* 🧾 Signup Page Background */
+body.signup-page {
+    background-image: linear-gradient(135deg, #8e44ad, #e67e22);
+}
+
+/* 🏠 Dashboard Page Background */
+body.dashboard-page {
+    background-image: linear-gradient(135deg, #2c3e50, #3498db);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.container {
+    background: var(--card-color);
+    width: 90%;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+h2 {
+    text-align: center;
+    color: var(--highlight);
+    margin-bottom: 25px;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background: #fff;
+}
+
+button {
+    background-color: var(--highlight);
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: rgba(255, 255, 255, 0.9);
+    margin: 10px 0;
+    padding: 12px;
+    border-left: 6px solid var(--highlight);
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+a {
+    text-decoration: none;
+    color: #3e0c81;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.task-actions {
+    font-size: 14px;
+}

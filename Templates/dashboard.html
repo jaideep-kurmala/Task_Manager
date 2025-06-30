@@ -1,0 +1,46 @@
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <button id="theme-toggle" style="float:right;">🌙 Toggle Dark Mode</button>
+    <h2>Task Manager</h2>
+    
+    <h2>Welcome, {{ session['username'] }}</h2>
+
+    <form method="POST" action="/add_task">
+      Title: <input name="title" required>
+      Desc: <input name="desc">
+      Due_Date: <input type="date" name="due_date">
+      <button type="submit">Add Task</button>
+    </form>
+
+    <ul>
+      {% for task in tasks %}
+        <li class="{% if task.completed %}completed{% endif %}">
+          <strong>{{ task.title }}</strong> - {{ task.description }}
+          {% if task.due_date %}<br><em>Due: {{ task.due_date }}</em>{% endif %}
+          <form method="POST" action="{{ url_for('complete_task', task_id=task['_id']) }}" style="display:inline;">
+            <button type="submit">
+              {{ 'Mark Incomplete' if task.completed else 'Mark Complete' }}
+            </button>
+          </form>
+
+          <!-- ✅ Delete task form -->
+          <form method="POST" action="{{ url_for('delete_task', task_id=task['_id']) }}" style="display:inline;">
+            <button type="submit">Delete</button>
+          </form>
+
+          <!--✅ Edit task form-->
+           <form method="GET" action="{{ url_for('edit_task', task_id=task['_id']) }}" style="display:inline;">
+             <button type="submit">Edit</button>
+           </form>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <a href="/logout">Logout</a>
+  </div>
+
+  <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>

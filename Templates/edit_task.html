@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Task</h2>
+<form method="POST">
+  <label>Title:</label>
+  <input name="title" value="{{ task.title }}" required><br>
+
+  <label>Description:</label>
+  <input name="desc" value="{{ task.description }}"><br>
+
+  <label>Due Date:</label>
+  <input type="date" name="due_date" value="{{ task.due_date }}"><br>
+
+  <button type="submit">Save Changes</button>
+  <a href="{{ url_for('dashboard') }}">Cancel</a>
+</form>
+{% endblock %}
